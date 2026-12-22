@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Jesse &amp; Mariska — Romantic Atelier (Voorstel 1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F9F6F4;
+      --surface: #EEECE9;
+      --taupe: #DFD8CE;
+      --ink: #1A1718;
+      --muted: #5C524E;
+      --accent: #723B43;
+      --accent-dark: #582C33;
+      --bronze: #A58F6C;
+      --line: rgba(165, 143, 108, 0.48);
+      --line-dark: rgba(26, 23, 24, 0.14);
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'Courier Prime', 'Courier New', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    button, input, textarea, select { font-family: inherit; }
+
+    /* Focus visible */
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(249, 246, 244, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 0;
+      color: var(--ink);
+    }
+    .brand-crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      flex: 0 0 auto;
+    }
+    .brand-crest img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .brand-wordmark {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      line-height: 1;
+      letter-spacing: 0.01em;
+    }
+    .brand-wordmark em { font-style: italic; color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links button {
+      background: none;
+      border: 0;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      letter-spacing: -0.02em;
+      color: var(--muted);
+      padding: 0.35rem 0;
+      position: relative;
+      text-transform: lowercase;
+      transition: color 0.2s ease;
+    }
+    .nav-links button:hover { color: var(--ink); }
+    .nav-links button.is-active { color: var(--accent); }
+    .nav-links button.is-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--ink);
+      cursor: pointer;
+      text-transform: lowercase;
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      padding: 1rem 1.5rem 1.4rem;
+    }
+    .mobile-drawer.is-open { display: block; }
+    .mobile-drawer button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: 0;
+      border-bottom: 1px solid var(--line-dark);
+      padding: 0.85rem 0;
+      font-family: var(--mono);
+      font-size: 1rem;
+      color: var(--ink);
+      text-transform: lowercase;
+      cursor: pointer;
+    }
+    .mobile-drawer button.is-active { color: var(--accent); }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 0.4rem; }
+    }
+
+    /* Page views */
+    .page-view { display: none; animation: pageFade 0.3s ease; }
+    .page-view.is-active { display: block; }
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .page-view { animation: none; }
+    }
+
+    /* Layout utilities */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .section-pad { padding: 4.5rem 0; }
+    @media (max-width: 680px) { .section-pad { padding: 3rem 0; } }
+
+    .serif-display {
+      font-family: var(--serif);
+      font-weight: 400;
+      line-height: 1.03;
+      margin: 0;
+    }
+    .mono-note {
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      letter-spacing: -0.02em;
+      color: var(--muted);
+    }
+
+    /* Buttons (Soof pill style) */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-radius: 999px;
+      padding: 0.72rem 1.65rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #F9F6F4;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .pill-btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .pill-btn.is-ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    .pill-btn.is-ghost:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .pill-btn.is-light-outline {
+      background: transparent;
+      color: #F9F6F4;
+      border-color: rgba(249, 246, 244, 0.75);
+    }
+    .pill-btn.is-light-outline:hover {
+      background: #F9F6F4;
+      color: var(--accent);
+    }
+
+    /* Art-directed Photo Placeholders */
+    .photo-slot {
+      position: relative;
+      background: linear-gradient(155deg, #EAE3DB 0%, #DED5C9 100%);
+      border: 1px solid rgba(114, 59, 67, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      color: #564A45;
+      overflow: hidden;
+    }
+    .photo-slot::before,
+    .photo-slot::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: rgba(114, 59, 67, 0.35);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .photo-slot::before { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+    .photo-slot::after { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+    .photo-slot.is-tone-rose { background: linear-gradient(155deg, #ECE2E1 0%, #DECBC9 100%); }
+    .photo-slot.is-tone-sage { background: linear-gradient(155deg, #E8EAE2 0%, #D5D8C9 100%); }
+    .photo-slot.is-tone-sand { background: linear-gradient(155deg, #ECE5DB 0%, #DACBB9 100%); }
+    .photo-slot.is-tone-blue { background: linear-gradient(155deg, #E5E9EE 0%, #CFD6E0 100%); }
+    .photo-slot.is-dark {
+      background: linear-gradient(155deg, #63333A 0%, #4E252B 100%);
+      border-color: rgba(249, 246, 244, 0.2);
+      color: rgba(249, 246, 244, 0.88);
+    }
+    .photo-slot.is-dark::before,
+    .photo-slot.is-dark::after { border-color: rgba(249, 246, 244, 0.38); }
+    .photo-slot svg { width: 22px; height: 22px; opacity: 0.55; margin-bottom: 0.65rem; }
+    .photo-slot-label {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.01em;
+      max-width: 24ch;
+    }
+    .photo-slot-ratio {
+      font-size: 0.72rem;
+      opacity: 0.65;
+      margin-top: 0.35rem;
+    }
+
+    /* Hero 50/50 split */
+    .hero-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      min-height: 76vh;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-left {
+      background: var(--accent);
+      color: #F9F6F4;
+      padding: 3.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 1.4rem;
+    }
+    .hero-logo {
+      width: 148px;
+      height: auto;
+      filter: drop-shadow(0 10px 24px rgba(24, 9, 12, 0.28));
+    }
+    .hero-left h1 {
+      font-size: clamp(2.9rem, 5.4vw, 4.75rem);
+      color: #F9F6F4;
+    }
+    .hero-left h1 em { font-style: italic; }
+    .hero-date {
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      color: rgba(249, 246, 244, 0.88);
+      letter-spacing: 0.02em;
+      border-top: 1px solid rgba(249, 246, 244, 0.3);
+      border-bottom: 1px solid rgba(249, 246, 244, 0.3);
+      padding: 0.5rem 1.25rem;
+    }
+    .hero-sub {
+      max-width: 38ch;
+      margin: 0;
+      color: rgba(249, 246, 244, 0.88);
+      font-size: 0.98rem;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+    .hero-right {
+      display: grid;
+      padding: 0;
+    }
+    .hero-right .photo-slot {
+      border: 0;
+      min-height: 520px;
+    }
+    @media (max-width: 860px) {
+      .hero-split { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 3rem 1.5rem; }
+      .hero-right .photo-slot { min-height: 300px; }
+    }
+
+    /* Double-ruled ticker */
+    .ticker {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.85rem 1.5rem;
+      overflow: hidden;
+    }
+    .ticker-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem 2.5rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* Staggered story collage */
+    .story-heading-wrap {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3.25rem;
+    }
+    .story-heading-wrap h2 {
+      font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+      margin-top: 0.45rem;
+    }
+    .story-heading-wrap h2 em { font-style: italic; color: var(--accent); }
+
+    .collage {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 0.85fr;
+      gap: 1.5rem;
+      align-items: end;
+      margin-bottom: 3.5rem;
+    }
+    .collage .photo-slot:nth-child(1) { aspect-ratio: 4/5; }
+    .collage .photo-slot:nth-child(2) { aspect-ratio: 3/4; margin-bottom: 2.2rem; }
+    .collage .photo-slot:nth-child(3) { aspect-ratio: 1/1; }
+    @media (max-width: 780px) {
+      .collage { grid-template-columns: 1fr 1fr; }
+      .collage .photo-slot:nth-child(2) { margin-bottom: 0; }
+      .collage .photo-slot:nth-child(3) { grid-column: span 2; aspect-ratio: 16/9; }
+    }
+
+    .story-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      border-top: 1px solid var(--line);
+      padding-top: 2.25rem;
+      position: relative;
+    }
+    .story-columns::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 2.25rem;
+      bottom: 0;
+      width: 1px;
+      background: var(--line);
+    }
+    .story-columns p { margin: 0 0 1rem; color: var(--muted); max-width: 52ch; }
+    .story-columns p:last-child { margin-bottom: 0; }
+    @media (max-width: 760px) {
+      .story-columns { grid-template-columns: 1fr; gap: 1.25rem; }
+      .story-columns::before { display: none; }
+    }
+
+    /* Quick chapter strip on home */
+    .quick-band {
+      background: var(--taupe);
+      padding: 4rem 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .quick-card {
+      border-top: 1px solid rgba(26, 23, 24, 0.25);
+      padding-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .quick-card h3 {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 400;
+      margin: 0;
+    }
+    .quick-card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .text-link {
+      background: none;
+      border: 0;
+      padding: 0;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      cursor: pointer;
+      text-align: left;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    @media (max-width: 860px) { .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .quick-grid { grid-template-columns: 1fr; } }
+
+    /* Subpage Header */
+    .page-intro {
+      padding: 3.75rem 0 2.5rem;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: 2rem;
+      align-items: end;
+    }
+    .page-intro h1 {
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      margin-top: 0.35rem;
+    }
+    .page-intro h1 em { font-style: italic; color: var(--accent); }
+    .page-intro p { margin: 0; color: var(--muted); max-width: 48ch; }
+    @media (max-width: 780px) {
+      .page-intro { grid-template-columns: 1fr; padding: 2.75rem 0 2rem; gap: 1rem; }
+    }
+
+    /* Dresscode Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+    @media (max-width: 960px) { .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .swatch-grid { grid-template-columns: 1fr; } }
+
+    .swatch-card {
+      border: 1px solid var(--line);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+    .swatch-chip {
+      height: 120px;
+      position: relative;
+    }
+    .swatch-body {
+      padding: 0.9rem 1rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .swatch-name {
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .swatch-hex {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 0.2rem;
+    }
+    .copy-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.35rem 0.78rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .copy-btn.is-copied {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #F9F6F4;
+    }
+
+    .moodboard-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+    .mb-1 { grid-column: span 5; aspect-ratio: 4/5; }
+    .mb-2 { grid-column: span 4; aspect-ratio: 3/4; }
+    .mb-3 { grid-column: span 3; aspect-ratio: 3/4; }
+    .mb-4 { grid-column: span 7; aspect-ratio: 16/9; }
+    .mb-5 { grid-column: span 5; aspect-ratio: 16/10; }
+    @media (max-width: 780px) {
+      .moodboard-grid { grid-template-columns: 1fr 1fr; }
+      .mb-1, .mb-2, .mb-3, .mb-4, .mb-5 { grid-column: span 1; aspect-ratio: 4/5; }
+      .mb-4 { grid-column: span 2; aspect-ratio: 16/9; }
+    }
+
+    .dos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      border-top: 1px solid var(--line);
+      padding-top: 2rem;
+    }
+    .dos-grid h3 {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin: 0 0 0.75rem;
+    }
+    .dos-grid ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: var(--muted);
+      display: grid;
+      gap: 0.45rem;
+    }
+    @media (max-width: 700px) { .dos-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
+
+    /* Guest Toggle (shared look) */
+    .guest-toggle {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px;
+      background: var(--surface);
+      gap: 4px;
+    }
+    .guest-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 0.55rem 1.35rem;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .guest-toggle button.is-active {
+      background: var(--accent);
+      color: #F9F6F4;
+    }
+
+    /* Timeline */
+    .timeline-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .timeline-list {
+      border-top: 1px solid var(--line);
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr) 220px;
+      gap: 1.5rem;
+      padding: 1.6rem 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .timeline-time {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .timeline-item h3 {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 400;
+      margin: 0 0 0.25rem;
+      line-height: 1.1;
+    }
+    .timeline-item p { margin: 0; color: var(--muted); font-size: 0.94rem; max-width: 56ch; }
+    .timeline-loc {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: right;
+    }
+    @media (max-width: 760px) {
+      .timeline-item { grid-template-columns: 1fr; gap: 0.45rem; }
+      .timeline-loc { text-align: left; }
+    }
+
+    /* Important Info 2-column hairline index + Form */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-top: 1px solid var(--line);
+      margin-bottom: 4rem;
+    }
+    .info-cell {
+      padding: 2rem 2rem 2rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .info-cell:nth-child(even) {
+      padding: 2rem 0 2rem 2rem;
+      border-left: 1px solid var(--line);
+    }
+    .info-cell h3 {
+      font-family: var(--serif);
+      font-size: 1.95rem;
+      font-weight: 400;
+      margin: 0 0 0.5rem;
+      line-height: 1.1;
+    }
+    .info-cell p { margin: 0 0 0.65rem; color: var(--muted); font-size: 0.94rem; }
+    .info-cell p:last-child { margin-bottom: 0; }
+    .info-cell .mono-note { display: block; margin-bottom: 0.3rem; color: var(--accent); }
+    @media (max-width: 760px) {
+      .info-grid { grid-template-columns: 1fr; }
+      .info-cell, .info-cell:nth-child(even) {
+        padding: 1.6rem 0;
+        border-left: 0;
+      }
+    }
+
+    /* RSVP / Contact Form */
+    .form-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 2.75rem;
+    }
+    @media (max-width: 860px) {
+      .form-wrap { grid-template-columns: 1fr; padding: 1.75rem; gap: 1.75rem; }
+    }
+    .form-wrap h2 {
+      font-size: clamp(2.1rem, 3.6vw, 3rem);
+      margin: 0.35rem 0 0.85rem;
+    }
+    .form-wrap h2 em { font-style: italic; color: var(--accent); }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 1.25rem;
+    }
+    .form-field { display: grid; gap: 0.35rem; }
+    .form-field.is-full { grid-column: span 2; }
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .form-field.is-full { grid-column: span 1; }
+    }
+    .form-field label {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border: 1px solid rgba(26, 23, 24, 0.22);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.94rem;
+      border-radius: 0;
+    }
+    .form-field textarea { min-height: 98px; resize: vertical; }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .check-row input { width: auto; margin-top: 0.25rem; accent-color: var(--accent); }
+    .form-error {
+      color: #8E252D;
+      font-size: 0.86rem;
+      margin: 0;
+      display: none;
+    }
+    .form-confirm {
+      display: none;
+      background: var(--bg);
+      border: 1px solid var(--accent);
+      padding: 1.75rem;
+      gap: 0.85rem;
+    }
+    .form-confirm.is-visible { display: grid; }
+    .form-confirm h3 {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 400;
+      margin: 0;
+      color: var(--accent);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      padding: 3.5rem 0 4.5rem;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .footer-seal {
+      width: 112px;
+      height: 112px;
+      border-radius: 999px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      margin: 0 auto;
+    }
+    .footer-seal img { width: 100%; height: 100%; object-fit: contain; }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      justify-content: flex-end;
+    }
+    .footer-links button {
+      background: none;
+      border: 0;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 0;
+      text-transform: lowercase;
+    }
+    .footer-links button:hover { color: var(--accent); }
+    @media (max-width: 760px) {
+      .footer-inner { grid-template-columns: 1fr; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+
+    /* Floating hub link */
+    .hub-pill {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 60;
+      background: rgba(26, 23, 24, 0.92);
+      color: #F9F6F4;
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(249, 246, 244, 0.25);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      transition: background 0.2s ease;
+    }
+    .hub-pill:hover { background: var(--accent); }
+    @media (max-width: 640px) {
+      .hub-pill { right: 0.75rem; bottom: 0.75rem; font-size: 0.7rem; padding: 0.42rem 0.8rem; }
+      .site-footer { padding-bottom: 5.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand" data-nav="home" aria-label="Terug naar Home">
+        <span class="brand-crest">
+          <img src="./assets/jm-lace-heart.png" alt="Jesse en Mariska monogram" />
+        </span>
+        <span class="brand-wordmark">Jesse <em>&amp;</em> Mariska</span>
+      </button>
+
+      <nav aria-label="Hoofdmenu">
+        <ul class="nav-links">
+          <li><button type="button" data-nav="home" class="is-active">home</button></li>
+          <li><button type="button" data-nav="dresscode">dresscode</button></li>
+          <li><button type="button" data-nav="plattegrond">plattegrond</button></li>
+          <li><button type="button" data-nav="schedule">dagplanning</button></li>
+          <li><button type="button" data-nav="info">belangrijke info</button></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer">
+        menu +
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <button type="button" data-nav="home" class="is-active">home</button>
+      <button type="button" data-nav="dresscode">dresscode</button>
+      <button type="button" data-nav="plattegrond">plattegrond</button>
+      <button type="button" data-nav="schedule">dagplanning</button>
+      <button type="button" data-nav="info">belangrijke info</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE 1: HOME -->
+    <section class="page-view is-active" id="view-home" aria-label="Homepage">
+      <div class="hero-split">
+        <div class="hero-left">
+          <img class="hero-logo" src="./assets/jm-lace-heart.png" alt="Kanten hart monogram JM" />
+          <span class="hero-date">25 juni 2027 · Driebergen-Rijsenburg</span>
+          <h1 class="serif-display">Wij gaan <em>trouwen</em></h1>
+          <p class="hero-sub">Op vrijdag 25 juni vieren we de liefde bij Buitenplaats Sparrendaal. Op deze website vind je alles voor een ontspannen en onvergetelijke dag samen.</p>
+          <div class="hero-ctas">
+            <button type="button" class="pill-btn is-light-outline" data-nav="info" data-scroll-rsvp="1">direct rsvp’en</button>
+            <button type="button" class="pill-btn is-light-outline" data-nav="schedule">bekijk dagplanning</button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="photo-slot is-tone-rose">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M21 17l-5-5-4 4-3-3-6 6"/></svg>
+            <span class="photo-slot-label">Foto — Jesse &amp; Mariska · Portret in avondzon</span>
+            <span class="photo-slot-ratio">Staand / 4:5 editorial beeld</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-inner">
+          <span>Jesse &amp; Mariska</span>
+          <span>Vrijdag 25 juni 2027</span>
+          <span>Buitenplaats Sparrendaal</span>
+          <span>Sunset Romance</span>
+        </div>
+      </div>
+
+      <div class="section-pad">
+        <div class="container">
+          <div class="story-heading-wrap">
+            <span class="mono-note">welkom op onze trouwwebsite</span>
+            <h2 class="serif-display">Ons verhaal, een <em>zomeravond</em> in Driebergen</h2>
+          </div>
+
+          <div class="collage">
+            <div class="photo-slot is-tone-sand">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M21 17l-5-5-4 4-3-3-6 6"/></svg>
+              <span class="photo-slot-label">Foto — Een favoriet moment samen</span>
+              <span class="photo-slot-ratio">4:5</span>
+            </div>
+            <div class="photo-slot is-tone-sage">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M21 17l-5-5-4 4-3-3-6 6"/></svg>
+              <span class="photo-slot-label">Foto — Buitenplaats Sparrendaal · Het Landhuis</span>
+              <span class="photo-slot-ratio">3:4</span>
+            </div>
+            <div class="photo-slot is-tone-rose">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M21 17l-5-5-4 4-3-3-6 6"/></svg>
+              <span class="photo-slot-label">Foto — Verloving / detail van de ring</span>
+              <span class="photo-slot-ratio">1:1</span>
+            </div>
+          </div>
+
+          <div class="story-columns">
+            <div>
+              <p>Wat begon als een ontspannen eerste ontmoeting groeide al snel uit tot samen dromen, reizen, eindeloos natafelen en een thuis bouwen. Elke mijlpaal werd mooier omdat we die met elkaar — en met de mensen om ons heen — konden delen.</p>
+              <p>Toen de vraag eindelijk werd gesteld, wisten we meteen wat voor dag we wilden: warm, persoonlijk, zonder poespas, met lang buiten borrelen, goed eten en een volle dansvloer tot in de late uurtjes.</p>
+            </div>
+            <div>
+              <p>Bij <strong>Buitenplaats Sparrendaal</strong> in Driebergen-Rijsenburg klopte alles meteen. De monumentale salons, de beschutte parktuin vol hoge bomen en het gevoel dat het landgoed die hele vrijdag exclusief voor ons en onze gasten is.</p>
+              <p>Hier kan je rustig alle praktische informatie nalezen — van de dresscode <em>Sunset Romance</em> tot het parkeren en de RSVP. We kunnen niet wachten om 25 juni 2027 met jullie te vieren!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-band">
+        <div class="container">
+          <div class="quick-grid">
+            <div class="quick-card">
+              <div>
+                <h3>Dresscode</h3>
+                <p>Sunset Romance: zeven warme tinten als inspiratie voor een zomerse dag in de tuin.</p>
+              </div>
+              <button type="button" class="text-link" data-nav="dresscode">bekijk moodboard</button>
+            </div>
+            <div class="quick-card">
+              <div>
+                <h3>Plattegrond</h3>
+                <p>Alle plekken op Sparrendaal én waar je gratis parkeert aan de Bosstraat.</p>
+              </div>
+              <button type="button" class="text-link" data-nav="plattegrond">open plattegrond</button>
+            </div>
+            <div class="quick-card">
+              <div>
+                <h3>Dagplanning</h3>
+                <p>Kies daggast of avondgast om direct jouw tijden voor de vrijdag te zien.</p>
+              </div>
+              <button type="button" class="text-link" data-nav="schedule">naar programma</button>
+            </div>
+            <div class="quick-card">
+              <div>
+                <h3>Belangrijke info</h3>
+                <p>RSVP, dieetwensen, speeches, stukjes, cadeautjes, hotel en taxibus op één plek.</p>
+              </div>
+              <button type="button" class="text-link" data-nav="info">lees &amp; reageer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: DRESSCODE -->
+    <section class="page-view" id="view-dresscode" aria-label="Dresscode en Moodboard">
+      <div class="container">
+        <div class="page-intro">
+          <div>
+            <span class="mono-note">pagina 2 · kleurenpalet &amp; stijl</span>
+            <h1 class="serif-display">Sunset <em>Romance</em></h1>
+          </div>
+          <p>Denk aan de zachte warmte van een lange juni-avond: zwierige stoffen, rijke aardetinten, wijnrood, saliegroen en subtiele accenten in dusty blue. Klik op een kleur om de hexcode te kopiëren.</p>
+        </div>
+
+        <div class="section-pad">
+          <div class="swatch-grid" id="swatchGrid1"></div>
+
+          <div class="moodboard-grid">
+            <div class="photo-slot is-tone-rose mb-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M21 17l-5-5-4 4-3-3-6 6"/></svg>
+              <span class="photo-slot-label">Sfeerbeeld — Zwierige jurken in bordeaux, dusty rose &amp; terracotta</span>
+              <span class="photo-slot-ratio">4:5 moodboardbeeld</span>
+            </div>
+            <div class="photo-slot is-tone-sand mb-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M21 17l-5-5-4 4-3-3-6 6"/></svg>
+              <span class="photo-slot-label">Sfeerbeeld — Linnen &amp; wollen pakken in warm beige &amp; bruin</span>
+              <span class="photo-slot-ratio">3:4 moodboardbeeld</span>
+            </div>
+            <div class="photo-slot is-tone-sage mb-3">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M21 17l-5-5-4 4-3-3-6 6"/></svg>
+              <span class="photo-slot-label">Sfeerbeeld — Satijn &amp; linnen stoffen in saliegroen</span>
+              <span class="photo-slot-ratio">3:4 detail</span>
+            </div>
+            <div class="photo-slot is-tone-blue mb-4">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M21 17l-5-5-4 4-3-3-6 6"/></svg>
+              <span class="photo-slot-label">Sfeerbeeld — Bloemen, tafelaankleding &amp; Sunset Romance accenten in dusty blue</span>
+              <span class="photo-slot-ratio">16:9 sfeerbeeld</span>
+            </div>
+            <div class="photo-slot is-dark mb-5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M21 17l-5-5-4 4-3-3-6 6"/></svg>
+              <span class="photo-slot-label">Sfeerbeeld — Bordeaux accessoires, das, schoenen &amp; avondlaagje</span>
+              <span class="photo-slot-ratio">16:10 accent</span>
+            </div>
+          </div>
+
+          <div class="dos-grid">
+            <div>
+              <h3>Graag wel</h3>
+              <ul>
+                <li>Luchtige, feestelijke stoffen zoals zijde, satijn, linnen of chiffon.</li>
+                <li>Warme tinten uit het palet — combineren en ton-sur-ton mag altijd.</li>
+                <li>Een sjaal, jasje of blazer voor wanneer de avondzon zakt.</li>
+                <li>Blokhakken, sleehakken of nette schoenen waarmee je fijn over het gras in de parktuin loopt.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Liever niet</h3>
+              <ul>
+                <li>Wit, gebroken wit, ivoor of heel licht champagne (die houden we vrij voor de bruid).</li>
+                <li>Spijkerbroeken, sneakers of heel casual strandkleding.</li>
+                <li>Naaldhakken zonder hakbeschermers — de ceremonie is buiten op het gazon.</li>
+                <li>Zwart van top tot teen; een vleugje kleur maakt de sfeer extra zomers.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: PLATTEGROND -->
+    <section class="page-view" id="view-plattegrond" aria-label="Plattegrond en Parkeren">
+      <div class="container">
+        <div class="page-intro">
+          <div>
+            <span class="mono-note">pagina 3 · locatie &amp; route</span>
+            <h1 class="serif-display">Buitenplaats <em>Sparrendaal</em></h1>
+          </div>
+          <p>Alles speelt zich af op één landgoed in Driebergen-Rijsenburg. Klik op een plek op de kaart voor de looproute, of schakel naar de originele plattegrond van Sparrendaal.</p>
+        </div>
+
+        <div class="section-pad">
+          <div id="mapContainer1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: DAGPLANNING -->
+    <section class="page-view" id="view-schedule" aria-label="Dagplanning">
+      <div class="container">
+        <div class="page-intro">
+          <div>
+            <span class="mono-note">pagina 4 · vrijdag 25 juni 2027</span>
+            <h1 class="serif-display">Dag<em>planning</em></h1>
+          </div>
+          <p>Kies hieronder of je als daggast of avondgast bent uitgenodigd, dan zie je direct de momenten die voor jou gelden. Let op: alle tijden zijn <em>voorlopige tijden</em>.</p>
+        </div>
+
+        <div class="section-pad">
+          <div class="timeline-bar">
+            <div class="guest-toggle" role="tablist" aria-label="Type gast">
+              <button type="button" data-guest="dag" class="is-active">Daggast</button>
+              <button type="button" data-guest="avond">Avondgast</button>
+            </div>
+            <span class="mono-note" id="scheduleNote1">* Voorlopige tijden — daggastenprogramma</span>
+          </div>
+
+          <div class="timeline-list" id="timelineList1"></div>
+
+          <div style="margin-top:2.5rem; display:flex; flex-wrap:wrap; gap:0.85rem;">
+            <button type="button" class="pill-btn" data-nav="info" data-scroll-rsvp="1">bevestig je aanwezigheid</button>
+            <button type="button" class="pill-btn is-ghost" data-nav="plattegrond">bekijk de plattegrond</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: BELANGRIJKE INFO -->
+    <section class="page-view" id="view-info" aria-label="Belangrijke informatie en RSVP">
+      <div class="container">
+        <div class="page-intro">
+          <div>
+            <span class="mono-note">pagina 5 · praktisch &amp; contact</span>
+            <h1 class="serif-display">Belangrijke <em>info</em></h1>
+          </div>
+          <p>Alle praktische zaken op een rij — van RSVP en dieetwensen tot speeches, cadeautips, hotel en taxibus. Alles stuur je eenvoudig door via het formulier hieronder.</p>
+        </div>
+
+        <div class="section-pad">
+          <div class="info-grid">
+            <div class="info-cell">
+              <span class="mono-note">01 · laat ons weten of je erbij bent</span>
+              <h3>RSVP</h3>
+              <p>Wil je uiterlijk <strong>1 april 2027</strong> doorgeven of je erbij bent, met hoeveel personen en of je gebruikmaakt van de taxibus? Dat helpt ons enorm bij de laatste voorbereidingen.</p>
+            </div>
+            <div class="info-cell">
+              <span class="mono-note">02 · allergies &amp; voorkeuren</span>
+              <h3>Dieetwensen</h3>
+              <p>Eet je vegetarisch, veganistisch, glutenvrij of heb je een allergie? Geef het direct door in het formulier hieronder, dan zorgt de keuken van Sparrendaal voor een heerlijk alternatief.</p>
+            </div>
+            <div class="info-cell">
+              <span class="mono-note">03 · persoonlijke woorden</span>
+              <h3>Speeches</h3>
+              <p>Zou je tijdens het diner of de borrel iets willen zeggen? Leuk! Stem dit altijd vooraf af met onze ceremoniemeesters zodat alles ontspannen in het draaiboek past.</p>
+            </div>
+            <div class="info-cell">
+              <span class="mono-note">04 · verrassing of anekdote</span>
+              <h3>Stukjes avond</h3>
+              <p>Plannen voor een kort stukje, liedje of grappige anekdote tijdens de feestavond? Laat het vooraf weten via het contactformulier — dan koppelen we jullie direct aan de ceremoniemeesters.</p>
+            </div>
+            <div class="info-cell">
+              <span class="mono-note">05 · jullie aanwezigheid is het mooist</span>
+              <h3>Cadeautjes</h3>
+              <p>Dat jullie deze dag met ons vieren vinden we het allerbelangrijkste. Mocht je toch iets willen geven, dan worden we heel blij van een envelopje als bijdrage aan onze huwelijksreis.</p>
+            </div>
+            <div class="info-cell">
+              <span class="mono-note">06 · veilig en zorgeloos terug</span>
+              <h3>Taxibus + Hotel</h3>
+              <p>We reserveren een aantal kamers bij een hotel in de buurt van Driebergen/Zeist en organiseren een <strong>taxibus om 00:30 uur</strong> na het feest. Vink in het formulier aan als je een plekje wilt reserveren.</p>
+            </div>
+          </div>
+
+          <div class="form-wrap" id="rsvpSection1">
+            <div>
+              <span class="mono-note">rsvp &amp; contactformulier</span>
+              <h2 class="serif-display">Stuur alles in <em>één keer</em> door</h2>
+              <p style="color:var(--muted); margin:0 0 1.25rem;">Met dit formulier geef je zowel je RSVP, dieetwensen en taxibusplek door als eventuele ideeën voor speeches, stukjes avond of vragen aan de ceremoniemeesters.</p>
+              <div style="margin-bottom:1.25rem;">
+                <span class="mono-note" style="display:block; margin-bottom:0.5rem;">Ik ben uitgenodigd als:</span>
+                <div class="guest-toggle" role="tablist" aria-label="Type gast RSVP">
+                  <button type="button" data-guest="dag" class="is-active">Daggast</button>
+                  <button type="button" data-guest="avond">Avondgast</button>
+                </div>
+              </div>
+              <p class="mono-note" style="margin:0;">Direct mailen kan ook naar: ceremoniemeester@jesse-en-mariska.nl (voorbeeldadres)</p>
+            </div>
+
+            <div>
+              <form id="rsvpForm1" novalidate>
+                <div class="form-grid">
+                  <div class="form-field is-full">
+                    <label for="f1-name">Naam / namen *</label>
+                    <input id="f1-name" name="naam" type="text" placeholder="Bijv. Lotte de Vries &amp; Tom Bakker" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="f1-email">E-mailadres *</label>
+                    <input id="f1-email" name="email" type="email" placeholder="naam@voorbeeld.nl" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="f1-attend">Aanwezigheid *</label>
+                    <select id="f1-attend" name="aanwezig">
+                      <option value="Ja, we zijn er graag bij">Ja, ik / wij zijn er graag bij</option>
+                      <option value="Helaas verhinderd">Helaas verhinderd</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="f1-count">Aantal personen</label>
+                    <select id="f1-count" name="personen">
+                      <option value="1">1 persoon</option>
+                      <option value="2" selected>2 personen</option>
+                      <option value="3">3 personen</option>
+                      <option value="4">4 personen</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="f1-topic">Onderwerp bericht</label>
+                    <select id="f1-topic" name="onderwerp">
+                      <option value="RSVP & dieetwensen">RSVP &amp; dieetwensen</option>
+                      <option value="Speech aanmelden">Speech aanmelden</option>
+                      <option value="Stukje avond / anekdote">Stukje avond / anekdote</option>
+                      <option value="Hotel / taxibus">Hotel &amp; taxibus</option>
+                      <option value="Algemene vraag">Algemene vraag</option>
+                    </select>
+                  </div>
+                  <div class="form-field is-full" id="f1-diet-wrap">
+                    <label for="f1-diet" id="f1-diet-label">Dieetwensen of allergieën (belangrijk voor het diner)</label>
+                    <input id="f1-diet" name="dieet" type="text" placeholder="Bijv. vegetarisch, notenallergie of geen bijzonderheden" />
+                  </div>
+                  <div class="form-field is-full">
+                    <label class="check-row">
+                      <input type="checkbox" id="f1-taxi" name="taxibus" />
+                      <span>Ja, ik / wij willen graag een plekje reserveren in de taxibus na het feest (en ontvangen graag info over het hotel).</span>
+                    </label>
+                  </div>
+                  <div class="form-field is-full">
+                    <label for="f1-msg">Bericht, speech-idee of vraag</label>
+                    <textarea id="f1-msg" name="bericht" placeholder="Vertel iets over je speech, stukje avond of stel je vraag aan de ceremoniemeesters..."></textarea>
+                  </div>
+                  <div class="form-field is-full">
+                    <p class="form-error" id="f1-error"></p>
+                    <button type="submit" class="pill-btn">verstuur reactie</button>
+                  </div>
+                </div>
+              </form>
+
+              <div class="form-confirm" id="f1-confirm" aria-live="polite">
+                <h3>Heel erg bedankt!</h3>
+                <p style="margin:0; color:var(--muted);" id="f1-confirm-text"></p>
+                <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+                  <a class="pill-btn" id="f1-mailto" href="#">open ook in e-mail</a>
+                  <button type="button" class="pill-btn is-ghost" id="f1-reset">nog iets doorgeven</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <span class="mono-note">jesse &amp; mariska · 25 juni 2027</span>
+          <p style="margin:0.35rem 0 0; color:var(--muted); font-size:0.88rem;">Buitenplaats Sparrendaal · Driebergen-Rijsenburg</p>
+        </div>
+        <div class="footer-seal">
+          <img src="./assets/jm-lace-heart.png" alt="JM zegel" />
+        </div>
+        <div class="footer-links">
+          <button type="button" data-nav="home">home</button>
+          <button type="button" data-nav="dresscode">dresscode</button>
+          <button type="button" data-nav="plattegrond">plattegrond</button>
+          <button type="button" data-nav="schedule">dagplanning</button>
+          <button type="button" data-nav="info">belangrijke info</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a class="hub-pill" href="./index.html">← Alle 4 voorstellen</a>
+
+  <script src="./assets/shared-map.js"></script>
+  <script src="./assets/mobile-preview.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var SWATCHES = [
+        { name: 'Warm bruin', hex: '#67412D' },
+        { name: 'Bordeaux / wijnrood', hex: '#7E213C' },
+        { name: 'Terracotta', hex: '#B05036' },
+        { name: 'Saliegroen', hex: '#8D8C6C' },
+        { name: 'Dusty rose', hex: '#A06D73' },
+        { name: 'Warm beige', hex: '#B9A189' },
+        { name: 'Dusty blue', hex: '#8296AF' }
+      ];
+
+      var SCHEDULES = {
+        dag: [
+          { time: '14:00', title: 'Ontvangst op het voorplein', desc: 'Parkeer bij de Bosstraat en wandel rustig naar het bordes van het Landhuis voor een warm welkom.', loc: 'Landhuis · bordes' },
+          { time: '14:30', title: 'Ceremonie in de parktuin', desc: 'Onder de oude bomen geven we elkaar het ja-woord. Bij regen verplaatsen we naar de Grote Salon.', loc: 'Parktuin' },
+          { time: '15:30', title: 'Taart, toost & borrel', desc: 'Tijd voor bubbels, bruidstaart, fijne gesprekken en ontspannen foto’s in de namiddagzon.', loc: 'Terras achter het Landhuis' },
+          { time: '18:00', title: 'Diner aan lange tafels', desc: 'Een sfeervol diner met aandacht voor alle dieetwensen en ruimte voor mooie woorden en speeches.', loc: 'Landhuis · salons' },
+          { time: '20:30', title: 'Avondgasten & feestavond', desc: 'De deuren gaan open voor alle avondgasten, waarna de openingsdans en het feest losbarsten.', loc: 'Landhuis' },
+          { time: '00:30', title: 'Afsluiting & taxibus', desc: 'Laatste nummer op de dansvloer en vertrek van de georganiseerde taxibus richting het hotel.', loc: 'Hoofdentree / Bosstraat' }
+        ],
+        avond: [
+          { time: '20:30', title: 'Ontvangst avondgasten', desc: 'Welkom bij Buitenplaats Sparrendaal! Parkeren kan kosteloos aan de Bosstraat (ca. 3 min lopen).', loc: 'Landhuis · hoofdentree' },
+          { time: '21:00', title: 'Openingsdans & feest', desc: 'Samen het glas heffen en meteen de dansvloer op voor een onvergetelijke zomeravond.', loc: 'Landhuis' },
+          { time: '22:30', title: 'Late-night bites', desc: 'Even opladen met iets lekkers tussendoor — ook aan dieetwensen wordt natuurlijk gedacht.', loc: 'Landhuis · salon' },
+          { time: '00:30', title: 'Afsluiting & taxibus', desc: 'Einde van het feest en vertrek van de taxibus voor iedereen die een plekje heeft gereserveerd.', loc: 'Hoofdentree / Bosstraat' }
+        ]
+      };
+
+      // Render swatches
+      var swatchGrid = document.getElementById('swatchGrid1');
+      swatchGrid.innerHTML = SWATCHES.map(function (s) {
+        return '<div class="swatch-card">'
+          + '<div class="swatch-chip" style="background:' + s.hex + ';"></div>'
+          + '<div class="swatch-body">'
+          + '  <div><span class="swatch-name">' + s.name + '</span><span class="swatch-hex">' + s.hex + '</span></div>'
+          + '  <button type="button" class="copy-btn" onclick="window.copyHex(\'' + s.hex + '\', this)"><span data-copy-label>Kopieer</span></button>'
+          + '</div>'
+          + '</div>';
+      }).join('');
+
+      // Render 5-page navigation
+      var drawer = document.getElementById('mobileDrawer');
+      var menuBtn = document.getElementById('mobileMenuBtn');
+
+      function showPage(pageId, scrollToRsvp) {
+        var views = document.querySelectorAll('.page-view');
+        for (var i = 0; i < views.length; i++) {
+          views[i].classList.toggle('is-active', views[i].id === 'view-' + pageId);
+        }
+        var navBtns = document.querySelectorAll('[data-nav]');
+        for (var j = 0; j < navBtns.length; j++) {
+          var isMatch = navBtns[j].getAttribute('data-nav') === pageId;
+          if (navBtns[j].closest('.nav-links') || navBtns[j].closest('.mobile-drawer')) {
+            navBtns[j].classList.toggle('is-active', isMatch);
+          }
+        }
+        drawer.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = 'menu +';
+        if (scrollToRsvp) {
+          window.setTimeout(function () {
+            var el = document.getElementById('rsvpSection1');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 80);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-nav]');
+        if (!btn) return;
+        e.preventDefault();
+        showPage(btn.getAttribute('data-nav'), btn.hasAttribute('data-scroll-rsvp'));
+      });
+
+      menuBtn.addEventListener('click', function () {
+        var open = drawer.classList.toggle('is-open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.textContent = open ? 'sluit ×' : 'menu +';
+      });
+
+      // Guest type toggle (synced across Dagplanning and RSVP)
+      var currentGuest = 'dag';
+      function setGuestType(type) {
+        currentGuest = type;
+        var btns = document.querySelectorAll('[data-guest]');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('is-active', btns[i].getAttribute('data-guest') === type);
+        }
+        var list = document.getElementById('timelineList1');
+        var note = document.getElementById('scheduleNote1');
+        note.textContent = type === 'dag'
+          ? '* Voorlopige tijden — daggastenprogramma'
+          : '* Voorlopige tijden — avondgastenprogramma';
+        list.innerHTML = SCHEDULES[type].map(function (item) {
+          return '<div class="timeline-item">'
+            + '<div class="timeline-time">' + item.time + '</div>'
+            + '<div><h3>' + item.title + '</h3><p>' + item.desc + '</p></div>'
+            + '<div class="timeline-loc">' + item.loc + '</div>'
+            + '</div>';
+        }).join('');
+
+        var dietLabel = document.getElementById('f1-diet-label');
+        dietLabel.textContent = type === 'dag'
+          ? 'Dieetwensen of allergieën (belangrijk voor het diner)'
+          : 'Dieetwensen voor de late-night bites (optioneel)';
+      }
+
+      document.addEventListener('click', function (e) {
+        var gBtn = e.target.closest('[data-guest]');
+        if (!gBtn) return;
+        setGuestType(gBtn.getAttribute('data-guest'));
+      });
+      setGuestType('dag');
+
+      // Render Sparrendaal interactive map
+      window.renderSparrendaalMap(document.getElementById('mapContainer1'), {
+        mapImage: './assets/map-atelier.png',
+        path: '#F9F6F4',
+        labelBg: '#F9F6F4',
+        labelInk: '#1A1718',
+        svgTitleColor: '#F9F6F4',
+        landhuisFill: '#723B43',
+        landhuisText: '#F9F6F4',
+        accent: '#723B43',
+        ink: '#1A1718',
+        muted: '#5C524E',
+        cardBg: '#F9F6F4',
+        border: 'rgba(165,143,108,0.52)',
+        radius: '999px',
+        frameRadius: '0px',
+        serif: "'Instrument Serif', Georgia, serif",
+        onNavigate: function (target) { showPage(target, false); }
+      });
+
+      // RSVP form handling
+      var form = document.getElementById('rsvpForm1');
+      var errEl = document.getElementById('f1-error');
+      var confirmEl = document.getElementById('f1-confirm');
+      var confirmText = document.getElementById('f1-confirm-text');
+      var mailtoEl = document.getElementById('f1-mailto');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('f1-name').value.trim();
+        var email = document.getElementById('f1-email').value.trim();
+        if (!name || !email || email.indexOf('@') === -1) {
+          errEl.textContent = 'Vul alsjeblieft jullie naam en een geldig e-mailadres in.';
+          errEl.style.display = 'block';
+          return;
+        }
+        errEl.style.display = 'none';
+        var attend = document.getElementById('f1-attend').value;
+        var count = document.getElementById('f1-count').value;
+        var topic = document.getElementById('f1-topic').value;
+        var diet = document.getElementById('f1-diet').value.trim() || 'Geen opgegeven';
+        var taxi = document.getElementById('f1-taxi').checked ? 'Ja, graag plekje reserveren' : 'Nee';
+        var msg = document.getElementById('f1-msg').value.trim() || '-';
+        var guestLabel = currentGuest === 'dag' ? 'Daggast' : 'Avondgast';
+
+        var body = 'Naam: ' + name
+          + '\nE-mail: ' + email
+          + '\nType gast: ' + guestLabel
+          + '\nAanwezig: ' + attend
+          + '\nAantal personen: ' + count
+          + '\nOnderwerp: ' + topic
+          + '\nDieetwensen: ' + diet
+          + '\nTaxibus + hotel info: ' + taxi
+          + '\nBericht: ' + msg;
+
+        mailtoEl.href = 'mailto:ceremoniemeester@jesse-en-mariska.nl?subject='
+          + encodeURIComponent('Bruiloft Jesse & Mariska — ' + name)
+          + '&body=' + encodeURIComponent(body);
+
+        confirmText.textContent = 'Voorbeeldbevestiging: je reactie als ' + guestLabel.toLowerCase()
+          + ' (' + name + ', ' + count + ' pers.) staat klaar. In de live website wordt dit direct per e-mail verstuurd.';
+        form.style.display = 'none';
+        confirmEl.classList.add('is-visible');
+      });
+
+      document.getElementById('f1-reset').addEventListener('click', function () {
+        form.reset();
+        form.style.display = 'block';
+        confirmEl.classList.remove('is-visible');
+      });
+    })();
+  </script>
+</body>
+</html>

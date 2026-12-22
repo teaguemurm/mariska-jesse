@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Jesse &amp; Mariska — 4 website-voorstellen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F3EE;
+      --card: #FFFFFF;
+      --ink: #1E191A;
+      --muted: #615652;
+      --bordeaux: #723B43;
+      --line: rgba(114, 59, 67, 0.16);
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Hero */
+    .hub-hero {
+      background: var(--bordeaux);
+      color: #F9F4EE;
+      padding: 4rem 0 3.75rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hub-logo {
+      width: 110px;
+      height: auto;
+      margin: 0 auto 1.25rem;
+      filter: drop-shadow(0 8px 20px rgba(25, 8, 10, 0.3));
+    }
+    .hub-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #E7CFC8;
+      display: block;
+      margin-bottom: 0.65rem;
+    }
+    .hub-hero h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.6rem, 5.2vw, 4.3rem);
+      line-height: 1.04;
+      margin: 0;
+    }
+    .hub-hero h1 em { font-style: italic; color: #F2D7CE; }
+    .hub-hero p {
+      max-width: 60ch;
+      margin: 1.15rem auto 0;
+      color: rgba(249, 244, 238, 0.88);
+      font-size: 1.02rem;
+    }
+
+    /* Cards section */
+    .section { padding: 3.75rem 0; }
+    .group-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.7rem;
+      margin-bottom: 1.75rem;
+    }
+    .group-label h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 2rem;
+      margin: 0;
+    }
+    .group-label span { font-size: 0.86rem; color: var(--muted); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3.25rem;
+    }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .concept-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 30px rgba(30, 25, 26, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .concept-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--bordeaux);
+      box-shadow: 0 18px 40px rgba(114, 59, 67, 0.09);
+    }
+
+    /* Mini visual preview header */
+    .mini-preview {
+      height: 170px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .mp-1 {
+      background: linear-gradient(90deg, #723B43 0 60%, #F9F6F4 60% 100%);
+      color: #F9F6F4;
+    }
+    .mp-1 .mp-title {
+      max-width: 56%;
+      font-size: 1.78rem;
+      line-height: 0.98;
+    }
+    @media (max-width: 480px) {
+      .mp-1 { background: linear-gradient(90deg, #723B43 0 66%, #F9F6F4 66% 100%); }
+      .mp-1 .mp-title { max-width: 62%; font-size: 1.65rem; }
+    }
+    .mp-2 {
+      background: linear-gradient(180deg, #EAE7DE 0 28%, #211417 28% 100%);
+      color: #EAE7DE;
+    }
+    .mp-3 {
+      background: radial-gradient(circle at 20% 10%, rgba(176,80,54,0.28), transparent 55%), #723B43;
+      color: #F6EFE4;
+    }
+    .mp-4 {
+      background: linear-gradient(90deg, #F4ECE2 0 22%, #F2E7E6 22% 44%, #E9EAE1 44% 66%, #EDE5DA 66% 84%, #723B43 84% 100%);
+      color: #2D1C16;
+    }
+    .mp-badge {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #1E191A;
+    }
+    .mp-title {
+      font-family: var(--serif);
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .mp-bar {
+      display: flex;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .mp-bar span { flex: 1; }
+
+    .card-body {
+      padding: 1.5rem 1.65rem 1.7rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.9rem;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .chip {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: #F4EFEA;
+      color: var(--muted);
+      border: 1px solid rgba(114, 59, 67, 0.14);
+    }
+    .chip.is-accent {
+      background: rgba(114, 59, 67, 0.09);
+      color: var(--bordeaux);
+      font-weight: 500;
+    }
+    .card-body h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 2rem;
+      margin: 0;
+      line-height: 1.08;
+    }
+    .card-body p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .spec-list {
+      margin: 0;
+      padding: 0.85rem 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      display: grid;
+      gap: 0.32rem;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+    .spec-list strong { color: var(--muted); font-weight: 500; }
+    .card-cta {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      display: flex;
+      gap: 0.6rem;
+    }
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      padding: 0.78rem 1.15rem;
+      border-radius: 999px;
+      background: var(--bordeaux);
+      color: #F9F4EE;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.92rem;
+      transition: opacity 0.2s ease;
+    }
+    .open-btn:hover { opacity: 0.9; }
+    .mobile-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+      padding: 0.78rem 1rem;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid rgba(114, 59, 67, 0.34);
+      color: var(--bordeaux);
+      font: inherit;
+      font-weight: 500;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .mobile-btn:hover { background: rgba(114, 59, 67, 0.08); border-color: var(--bordeaux); }
+    .mobile-btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+    @media (max-width: 639px) { .mobile-btn { display: none; } }
+
+    /* Feedback checklist */
+    .checklist-box {
+      background: #FFFBF7;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 2.25rem;
+      margin-bottom: 3rem;
+    }
+    .checklist-box h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 2.1rem;
+      margin: 0 0 0.5rem;
+    }
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem 2rem;
+      margin-top: 1.4rem;
+    }
+    @media (max-width: 720px) { .check-grid { grid-template-columns: 1fr; } }
+    .check-item {
+      border-top: 1px solid var(--line);
+      padding-top: 0.85rem;
+    }
+    .check-item strong { display: block; color: var(--bordeaux); font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .check-item span { font-size: 0.9rem; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem 3rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+  <header class="hub-hero">
+    <div class="container">
+      <img class="hub-logo" src="./assets/jm-lace-heart.png" alt="Jesse en Mariska monogram" />
+      <span class="hub-eyebrow">Vrijdag 25 juni 2027 · Buitenplaats Sparrendaal</span>
+      <h1>Vier richtingen voor <em>jullie</em> trouwwebsite</h1>
+      <p>Alle vier de voorstellen bevatten dezelfde inhoud, het exacte <em>Sunset Romance</em> kleurenpalet met één-klik kopieerknop, de interactieve kaart van Sparrendaal, een Daggast/Avondgast-schakelaar en het RSVP- &amp; contactformulier. Alleen de uitstraling en opbouw verschillen, zodat jullie makkelijk kunnen kiezen.</p>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="group-label">
+        <h2>Deel 1 · Twee voorstellen dicht bij jullie wens</h2>
+        <span>Gebaseerd op jullie voorbeeldsites, #723B43, kanten hart-logo en 5 aparte pagina’s</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Card 1 -->
+        <article class="concept-card">
+          <div class="mini-preview mp-1">
+            <span class="mp-badge">Voorstel 1 · Memories by Soof</span>
+            <span class="mp-title">Romantic <em style="font-style:italic;">Atelier</em></span>
+            <div class="mp-bar">
+              <span style="background:#F9F6F4;"></span>
+              <span style="background:#DFD8CE;"></span>
+              <span style="background:#723B43;"></span>
+              <span style="background:#A58F6C;"></span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="chip is-accent">5 pagina’s</span>
+              <span class="chip">Licht &amp; luchtig</span>
+              <span class="chip">Instrument Serif + Courier</span>
+            </div>
+            <h3>Romantic Atelier</h3>
+            <p>Licht, romantisch en magazine-achtig in de sfeer van <em>Memories by Soof</em>. Met een 50/50 opening, verspringende foto’s, zachte pilknoppen en een bordeaux accent voor #723B43.</p>
+            <ul class="spec-list">
+              <li><strong>Opbouw:</strong> Losse pagina’s (Home, Dresscode, Plattegrond, Dagplanning, Info)</li>
+              <li><strong>Sfeer:</strong> Zomerse daglicht-bruiloft, persoonlijk &amp; ontspannen</li>
+              <li><strong>Logo:</strong> Jullie kanten hart-monogram prominent op bordeaux</li>
+            </ul>
+            <div class="card-cta">
+              <a class="open-btn" href="./1-romantic-atelier.html">Bekijk Voorstel 1</a>
+              <button type="button" class="mobile-btn" onclick="window.openMobilePreview('./1-romantic-atelier.html', 'Voorstel 1 — Romantic Atelier')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>Mobiel</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="concept-card">
+          <div class="mini-preview mp-2">
+            <span class="mp-badge">Voorstel 2 · Lodder Keukens</span>
+            <span class="mp-title" style="letter-spacing:0.1em; font-size:1.7rem;">LANDHUIS <span style="color:#AA8860;">LUXE</span></span>
+            <div class="mp-bar">
+              <span style="background:#EAE7DE;"></span>
+              <span style="background:#AA8860;"></span>
+              <span style="background:#723B43;"></span>
+              <span style="background:#211417;"></span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="chip is-accent">5 pagina’s</span>
+              <span class="chip">Chic &amp; architecturaal</span>
+              <span class="chip">Spectral + Overpass</span>
+            </div>
+            <h3>Landhuis Luxe</h3>
+            <p>Geïnspireerd op <em>Lodder Keukens</em>: afwisselende vlakken in warm ivoor en diep espresso-bordeaux, champagne-gouden lijnen en strakke knoppen. Past naadloos bij het 18e-eeuwse landhuis.</p>
+            <ul class="spec-list">
+              <li><strong>Opbouw:</strong> Losse pagina’s met gecentreerd menu en donkere mobiele overlay</li>
+              <li><strong>Sfeer:</strong> Klassiek, tijdloos, rustig en statig</li>
+              <li><strong>Logo:</strong> Kanten hart als zegel in de header én groot op de opening</li>
+            </ul>
+            <div class="card-cta">
+              <a class="open-btn" href="./2-landhuis-luxe.html">Bekijk Voorstel 2</a>
+              <button type="button" class="mobile-btn" onclick="window.openMobilePreview('./2-landhuis-luxe.html', 'Voorstel 2 — Landhuis Luxe')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>Mobiel</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="group-label">
+        <h2>Deel 2 · Twee verrassende richtingen om te vergelijken</h2>
+        <span>Doorlopende scroll-opbouw voor mobiel gemak &amp; een verrassende kleurbeleving</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Card 3 -->
+        <article class="concept-card">
+          <div class="mini-preview mp-3">
+            <span class="mp-badge">Voorstel 3 · Uitdaging 1</span>
+            <span class="mp-title">Bordeaux <em style="font-style:italic; color:#D4B48C;">Immersion</em></span>
+            <div class="mp-bar">
+              <span style="background:#723B43;"></span>
+              <span style="background:#572B32;"></span>
+              <span style="background:#F6EFE4;"></span>
+              <span style="background:#D4B48C;"></span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="chip is-accent">Doorlopende scroll</span>
+              <span class="chip">Volledig #723B43</span>
+              <span class="chip">Cormorant Garamond</span>
+            </div>
+            <h3>Bordeaux Immersion</h3>
+            <p>Wat als de hele website voelt als jullie fluweelachtige bordeaux kaart (#723B43)? De Sunset Romance kleuren lichten prachtig op tegen het donkere doek en de uitklapbare info houdt alles overzichtelijk.</p>
+            <ul class="spec-list">
+              <li><strong>Opbouw:</strong> Eén vloeiende pagina met vaste hoofdstukbalk bovenaan</li>
+              <li><strong>Sfeer:</strong> Intiem, kaarslicht-romantisch en opvallend anders</li>
+              <li><strong>Logo:</strong> Jullie kanten hart zweeft naadloos op #723B43</li>
+            </ul>
+            <div class="card-cta">
+              <a class="open-btn" href="./3-bordeaux-immersion.html">Bekijk Voorstel 3</a>
+              <button type="button" class="mobile-btn" onclick="window.openMobilePreview('./3-bordeaux-immersion.html', 'Voorstel 3 — Bordeaux Immersion')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>Mobiel</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="concept-card">
+          <div class="mini-preview mp-4">
+            <span class="mp-badge">Voorstel 4 · Uitdaging 2</span>
+            <span class="mp-title">Sunset <em style="font-style:italic; color:#723B43;">Keepsake</em></span>
+            <div class="mp-bar">
+              <span style="background:#67412D;"></span>
+              <span style="background:#7E213C;"></span>
+              <span style="background:#B05036;"></span>
+              <span style="background:#8D8C6C;"></span>
+              <span style="background:#A06D73;"></span>
+              <span style="background:#B9A189;"></span>
+              <span style="background:#8296AF;"></span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="chip is-accent">Doorlopende scroll</span>
+              <span class="chip">Palet-hoofdstukken</span>
+              <span class="chip">Newsreader + DM Sans</span>
+            </div>
+            <h3>Sunset Keepsake</h3>
+            <p>Een tastbaar digitaal lookbook waarin elk hoofdstuk meeademt met een zachte tint uit het palet: linnen, dusty rose, saliegroen, warm beige en afsluitend in bordeaux.</p>
+            <ul class="spec-list">
+              <li><strong>Opbouw:</strong> Eén verhalende pagina met subtiele voortgangsbalk</li>
+              <li><strong>Sfeer:</strong> Warm, speels-chique en echt gemaakt voor de zomer</li>
+              <li><strong>Logo:</strong> Jullie kanten hart-monogram als zegel in bordeaux én in het slothoofdstuk</li>
+            </ul>
+            <div class="card-cta">
+              <a class="open-btn" href="./4-sunset-keepsake.html">Bekijk Voorstel 4</a>
+              <button type="button" class="mobile-btn" onclick="window.openMobilePreview('./4-sunset-keepsake.html', 'Voorstel 4 — Sunset Keepsake')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>Mobiel</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <section class="checklist-box">
+        <h2>Waar mogen we als eerste jullie mening over?</h2>
+        <p style="margin:0; color:var(--muted);">Een mix van onderdelen uit verschillende voorstellen kan natuurlijk ook! Laat ons weten wat jullie het meeste aanspreekt:</p>
+        <div class="check-grid">
+          <div class="check-item">
+            <strong>1. Licht, donker of gemengd?</strong>
+            <span>Kiezen jullie liever voor veel lichte ruimte (1 &amp; 4), contrast (2) of juist volledig bordeaux (3)?</span>
+          </div>
+          <div class="check-item">
+            <strong>2. 5 losse pagina’s of één doorlopende scroll?</strong>
+            <span>Vinden jullie aparte menu-pagina’s overzichtelijker (1 &amp; 2) of scrollen op telefoon fijner (3 &amp; 4)?</span>
+          </div>
+          <div class="check-item">
+            <strong>3. Lettertype &amp; knoppen</strong>
+            <span>Speels-editorial met ronde pilknoppen (1 &amp; 4) of strak en klassiek met rechte kaders (2)?</span>
+          </div>
+          <div class="check-item">
+            <strong>4. Interactieve kaart &amp; details</strong>
+            <span>Hoe vinden jullie de hergekleurde interactieve Sparrendaal-kaart en de schakelaar tussen daggasten en avondgasten?</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    Concept-presentatie voor Jesse &amp; Mariska · Alle tijden, teksten en fotokaders zijn tijdelijke voorbeelden die we samen invullen zodra de richting gekozen is.
+  </footer>
+  <script src="./assets/mobile-preview.js"></script>
+</body>
+</html>
