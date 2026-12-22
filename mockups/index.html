@@ -59,14 +59,16 @@
       font-weight: 400;
       font-size: clamp(2.6rem, 5.2vw, 4.3rem);
       line-height: 1.04;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
       margin: 0;
     }
-    .hub-hero h1 em { font-style: italic; color: #F2D7CE; }
     .hub-hero p {
       max-width: 60ch;
       margin: 1.15rem auto 0;
       color: rgba(249, 244, 238, 0.88);
       font-size: 1.02rem;
+      text-wrap: pretty;
     }
 
     /* Cards section */
@@ -99,18 +101,17 @@
 
     .concept-card {
       background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
+      border: 0;
+      border-radius: 10px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 12px 30px rgba(30, 25, 26, 0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 0 0 1px rgba(114, 59, 67, 0.14), 0 4px 16px rgba(30, 25, 26, 0.04);
+      transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 200ms cubic-bezier(0.23, 1, 0.32, 1);
     }
     .concept-card:hover {
       transform: translateY(-2px);
-      border-color: var(--bordeaux);
-      box-shadow: 0 18px 40px rgba(114, 59, 67, 0.09);
+      box-shadow: 0 0 0 1px rgba(114, 59, 67, 0.42), 0 12px 28px rgba(114, 59, 67, 0.09);
     }
 
     /* Mini visual preview header */
@@ -234,9 +235,10 @@
       text-decoration: none;
       font-weight: 500;
       font-size: 0.92rem;
-      transition: opacity 0.2s ease;
+      transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms ease;
     }
     .open-btn:hover { opacity: 0.9; }
+    .open-btn:active { transform: scale(0.98); }
     .mobile-btn {
       display: inline-flex;
       align-items: center;
@@ -252,9 +254,10 @@
       font-size: 0.88rem;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.18s ease, border-color 0.18s ease;
+      transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms ease;
     }
     .mobile-btn:hover { background: rgba(114, 59, 67, 0.08); border-color: var(--bordeaux); }
+    .mobile-btn:active { transform: scale(0.98); }
     .mobile-btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
     @media (max-width: 639px) { .mobile-btn { display: none; } }
 
@@ -299,8 +302,8 @@
   <header class="hub-hero">
     <div class="container">
       <img class="hub-logo" src="./assets/jm-lace-heart.png" alt="Jesse en Mariska monogram" />
-      <span class="hub-eyebrow">Vrijdag 25 juni 2027 · Buitenplaats Sparrendaal</span>
-      <h1>Vier richtingen voor <em>jullie</em> trouwwebsite</h1>
+      <span class="hub-eyebrow">Vrijdag 25 juni 2027, Buitenplaats Sparrendaal</span>
+      <h1>Vier richtingen voor jullie trouwwebsite</h1>
       <p>Alle vier de voorstellen bevatten dezelfde inhoud, het exacte <em>Sunset Romance</em> kleurenpalet met één-klik kopieerknop, de interactieve kaart van Sparrendaal, een Daggast/Avondgast-schakelaar en het RSVP- &amp; contactformulier. Alleen de uitstraling en opbouw verschillen, zodat jullie makkelijk kunnen kiezen.</p>
     </div>
   </header>
@@ -308,7 +311,7 @@
   <main class="section">
     <div class="container">
       <div class="group-label">
-        <h2>Deel 1 · Twee voorstellen dicht bij jullie wens</h2>
+        <h2>Twee voorstellen dicht bij jullie wens</h2>
         <span>Gebaseerd op jullie voorbeeldsites, #723B43, kanten hart-logo en 5 aparte pagina’s</span>
       </div>
 
@@ -317,7 +320,7 @@
         <article class="concept-card">
           <div class="mini-preview mp-1">
             <span class="mp-badge">Voorstel 1 · Memories by Soof</span>
-            <span class="mp-title">Romantic <em style="font-style:italic;">Atelier</em></span>
+            <span class="mp-title">Romantic Atelier</span>
             <div class="mp-bar">
               <span style="background:#F9F6F4;"></span>
               <span style="background:#DFD8CE;"></span>
@@ -349,7 +352,7 @@
         <article class="concept-card">
           <div class="mini-preview mp-2">
             <span class="mp-badge">Voorstel 2 · Lodder Keukens</span>
-            <span class="mp-title" style="letter-spacing:0.1em; font-size:1.7rem;">LANDHUIS <span style="color:#AA8860;">LUXE</span></span>
+            <span class="mp-title" style="letter-spacing:0.1em; font-size:1.7rem;">LANDHUIS LUXE</span>
             <div class="mp-bar">
               <span style="background:#EAE7DE;"></span>
               <span style="background:#AA8860;"></span>
@@ -379,8 +382,8 @@
       </div>
 
       <div class="group-label">
-        <h2>Deel 2 · Twee verrassende richtingen om te vergelijken</h2>
-        <span>Doorlopende scroll-opbouw voor mobiel gemak &amp; een verrassende kleurbeleving</span>
+        <h2>Twee verrassende richtingen om te vergelijken</h2>
+        <span>Doorlopende scroll-opbouw voor mobiel gemak en een verrassende kleurbeleving</span>
       </div>
 
       <div class="grid-2">
@@ -388,7 +391,7 @@
         <article class="concept-card">
           <div class="mini-preview mp-3">
             <span class="mp-badge">Voorstel 3 · Uitdaging 1</span>
-            <span class="mp-title">Bordeaux <em style="font-style:italic; color:#D4B48C;">Immersion</em></span>
+            <span class="mp-title">Bordeaux Immersion</span>
             <div class="mp-bar">
               <span style="background:#723B43;"></span>
               <span style="background:#572B32;"></span>
@@ -420,7 +423,7 @@
         <article class="concept-card">
           <div class="mini-preview mp-4">
             <span class="mp-badge">Voorstel 4 · Uitdaging 2</span>
-            <span class="mp-title">Sunset <em style="font-style:italic; color:#723B43;">Keepsake</em></span>
+            <span class="mp-title">Sunset Keepsake</span>
             <div class="mp-bar">
               <span style="background:#67412D;"></span>
               <span style="background:#7E213C;"></span>
@@ -457,19 +460,19 @@
         <p style="margin:0; color:var(--muted);">Een mix van onderdelen uit verschillende voorstellen kan natuurlijk ook! Laat mij weten wat jullie het meeste aanspreekt:</p>
         <div class="check-grid">
           <div class="check-item">
-            <strong>1. Licht, donker of gemengd?</strong>
+            <strong>Licht, donker of gemengd?</strong>
             <span>Kiezen jullie liever voor veel lichte ruimte (1 &amp; 4), contrast (2) of juist volledig bordeaux (3)?</span>
           </div>
           <div class="check-item">
-            <strong>2. 5 losse pagina’s of één doorlopende scroll?</strong>
+            <strong>5 losse pagina’s of één doorlopende scroll?</strong>
             <span>Vinden jullie aparte menu-pagina’s overzichtelijker (1 &amp; 2) of scrollen op telefoon fijner (3 &amp; 4)?</span>
           </div>
           <div class="check-item">
-            <strong>3. Lettertype &amp; knoppen</strong>
+            <strong>Lettertype &amp; knoppen</strong>
             <span>Speels-editorial met ronde pilknoppen (1 &amp; 4) of strak en klassiek met rechte kaders (2)?</span>
           </div>
           <div class="check-item">
-            <strong>4. Interactieve kaart &amp; details</strong>
+            <strong>Interactieve kaart &amp; details</strong>
             <span>Hoe vinden jullie de hergekleurde interactieve Sparrendaal-kaart en de schakelaar tussen daggasten en avondgasten?</span>
           </div>
         </div>

@@ -233,12 +233,13 @@
     .display {
       font-family: var(--serif);
       font-weight: 300;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       line-height: 1.12;
+      text-wrap: balance;
       margin: 0;
     }
-    .display .gold { color: var(--gold); }
+    p { text-wrap: pretty; }
 
     /* Sharp Lodder-style buttons (0px radius) */
     .btn-luxe {
@@ -258,9 +259,10 @@
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
-      transition: background 0.22s ease, color 0.22s ease;
+      transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms ease;
     }
     .btn-luxe:hover { background: var(--gold); color: var(--dark); }
+    .btn-luxe:active { transform: scale(0.98); }
     .btn-luxe.is-filled {
       background: var(--gold);
       color: var(--dark);
@@ -459,6 +461,7 @@
     .swatch-code {
       font-size: 0.76rem;
       letter-spacing: 0.14em;
+      font-variant-numeric: tabular-nums;
       color: var(--muted);
       display: block;
       margin-top: 0.3rem;
@@ -473,8 +476,9 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms ease;
     }
+    .copy-rect:active { transform: scale(0.97); }
     .copy-rect:hover, .copy-rect.is-copied {
       background: var(--gold);
       color: var(--dark);
@@ -515,8 +519,9 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms ease;
     }
+    .guest-switch button:active { transform: scale(0.98); }
     .guest-switch button.is-active {
       background: var(--bordeaux);
       color: var(--ivory);
@@ -537,6 +542,7 @@
       font-family: var(--serif);
       font-size: 2rem;
       font-weight: 300;
+      font-variant-numeric: tabular-nums;
       color: var(--bordeaux);
       line-height: 1;
     }
@@ -616,13 +622,19 @@
     }
     .fl-field input, .fl-field select, .fl-field textarea {
       width: 100%;
-      border: 0;
-      border-bottom: 1px solid rgba(234, 231, 222, 0.35);
-      background: rgba(234, 231, 222, 0.04);
+      border: 1px solid rgba(234, 231, 222, 0.2);
+      border-bottom-color: rgba(170, 136, 96, 0.65);
+      background: rgba(14, 8, 9, 0.45);
       color: var(--ivory);
-      padding: 0.75rem 0.75rem;
+      padding: 0.75rem 0.85rem;
       font-size: 0.94rem;
       border-radius: 0;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+    .fl-field input:focus, .fl-field select:focus, .fl-field textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: rgba(14, 8, 9, 0.62);
     }
     .fl-field select option { background: var(--dark); color: var(--ivory); }
     .fl-field input::placeholder, .fl-field textarea::placeholder { color: rgba(234, 231, 222, 0.45); }
@@ -743,9 +755,9 @@
       <div class="hero-arch">
         <img class="hero-logo-main" src="./assets/jm-lace-heart.png" alt="Kanten hart monogram JM" />
         <span class="hero-since">Vrijdag 25 juni 2027</span>
-        <h1 class="display">Jesse <span class="gold">&amp;</span> Mariska</h1>
+        <h1 class="display">Jesse &amp; Mariska</h1>
         <div class="hero-rule"></div>
-        <div class="hero-meta">Buitenplaats Sparrendaal · Driebergen-Rijsenburg</div>
+        <div class="hero-meta">Buitenplaats Sparrendaal, Driebergen-Rijsenburg</div>
         <div class="hero-actions">
           <button type="button" class="btn-luxe is-filled" data-nav="info" data-scroll-rsvp="1">Bevestig RSVP</button>
           <button type="button" class="btn-luxe" data-nav="schedule">Bekijk dagplanning</button>
@@ -756,8 +768,7 @@
         <div class="container">
           <div class="split-luxe">
             <div class="copy-col">
-              <span class="eyebrow">Welkom</span>
-              <h2 class="display">Een dag in het teken van <span class="gold">liefde</span> en ambacht</h2>
+              <h2 class="display">Een dag in het teken van liefde en ambacht</h2>
               <p>Op vrijdag 25 juni 2027 vieren wij ons huwelijk op een plek waar historie, groen en warme gastvrijheid samenkomen: het 18e-eeuwse landhuis van Buitenplaats Sparrendaal.</p>
               <p>Wat begon met onze eerste ontmoeting groeide uit tot een leven vol reizen, lange avonden aan tafel met vrienden en familie, en een thuis dat we samen bouwden. Op deze website bundelen we alles wat jullie nodig hebben voor een zorgeloze dag.</p>
               <div style="margin-top:1.75rem;">
@@ -783,13 +794,11 @@
       <div class="band is-dark">
         <div class="container">
           <div style="max-width:620px; margin-bottom:2.75rem;">
-            <span class="eyebrow">Overzicht</span>
-            <h2 class="display" style="font-size:clamp(2rem,3.6vw,3rem); color:var(--ivory);">Alles voor <span class="gold">25 juni</span></h2>
+            <h2 class="display" style="font-size:clamp(2rem,3.6vw,3rem); color:var(--ivory);">Alles voor 25 juni</h2>
           </div>
           <div class="chapter-grid">
             <div class="chapter-tile">
               <div>
-                <span class="eyebrow">Pagina 02</span>
                 <h3 class="display">Dresscode</h3>
                 <p>Het palet <em>Sunset Romance</em> in zeven exacte tinten, inclusief één-klik kleurcode en inspiratie.</p>
               </div>
@@ -797,7 +806,6 @@
             </div>
             <div class="chapter-tile">
               <div>
-                <span class="eyebrow">Pagina 03</span>
                 <h3 class="display">Plattegrond</h3>
                 <p>Interactieve kaart van het landgoed met Parkeerplaats Bosstraat, het Landhuis en de Parktuin.</p>
               </div>
@@ -805,7 +813,6 @@
             </div>
             <div class="chapter-tile">
               <div>
-                <span class="eyebrow">Pagina 04</span>
                 <h3 class="display">Dagplanning</h3>
                 <p>Schakel eenvoudig tussen het daggasten- en avondgastenprogramma met voorlopige tijden.</p>
               </div>
@@ -813,7 +820,6 @@
             </div>
             <div class="chapter-tile">
               <div>
-                <span class="eyebrow">Pagina 05</span>
                 <h3 class="display">Belangrijke info</h3>
                 <p>RSVP, dieetwensen, speeches, stukjes avond, cadeautjes, hotel, taxibus en het contactformulier.</p>
               </div>
@@ -828,8 +834,7 @@
     <section class="page-view" id="view-dresscode">
       <div class="sub-hero">
         <div class="container">
-          <span class="eyebrow">Pagina 02 · Kledingadvies</span>
-          <h1 class="display">Sunset <span class="gold">Romance</span></h1>
+          <h1 class="display">Sunset Romance</h1>
           <p>Warme, diepe tinten in harmonie met de historische salons en de beschutte parktuin van Sparrendaal. Klik op een staal om de hexcode te kopiëren.</p>
         </div>
       </div>
@@ -842,8 +847,7 @@
 
       <div class="band is-ivory-soft" style="border-top:1px solid var(--line-dark);">
         <div class="container">
-          <span class="eyebrow">Sfeerbord</span>
-          <h2 class="display" style="font-size:clamp(1.8rem,3.2vw,2.6rem); margin-bottom:2rem;">Stoffen, silhouetten &amp; <span class="gold">details</span></h2>
+          <h2 class="display" style="font-size:clamp(1.8rem,3.2vw,2.6rem); margin-bottom:2rem;">Stoffen, silhouetten &amp; details</h2>
           <div class="mood-grid">
             <div class="frame-slot is-bordeaux">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="4" width="18" height="16"/><circle cx="9" cy="10" r="1.5"/><path d="M21 17l-5-5-4 4-3-3-6 6"/></svg>
@@ -894,8 +898,7 @@
     <section class="page-view" id="view-plattegrond">
       <div class="sub-hero">
         <div class="container">
-          <span class="eyebrow">Pagina 03 · Locatie &amp; Parkeren</span>
-          <h1 class="display">Buitenplaats <span class="gold">Sparrendaal</span></h1>
+          <h1 class="display">Buitenplaats Sparrendaal</h1>
           <p>Selecteer een zone op de plattegrond voor aankomsttijden en loopafstanden vanaf Parkeerplaats Bosstraat, of bekijk de originele kaart van de locatie.</p>
         </div>
       </div>
@@ -910,8 +913,7 @@
     <section class="page-view" id="view-schedule">
       <div class="sub-hero">
         <div class="container">
-          <span class="eyebrow">Pagina 04 · Vrijdag 25 juni 2027</span>
-          <h1 class="display">Dag<span class="gold">planning</span></h1>
+          <h1 class="display">Dagplanning</h1>
           <p>Kies hieronder jouw rol als daggast of avondgast. Alle genoemde tijdstippen zijn <em>voorlopige tijden</em>.</p>
         </div>
       </div>
@@ -937,8 +939,7 @@
     <section class="page-view" id="view-info">
       <div class="sub-hero">
         <div class="container">
-          <span class="eyebrow">Pagina 05 · Praktische Zaken</span>
-          <h1 class="display">Belangrijke <span class="gold">informatie</span></h1>
+          <h1 class="display">Belangrijke informatie</h1>
           <p>Alles wat goed is om vooraf te weten — inclusief RSVP, dieetwensen, speeches, stukjes avond, cadeautjes, taxibus en hotel.</p>
         </div>
       </div>
@@ -947,32 +948,26 @@
         <div class="container">
           <div class="info-matrix">
             <div class="info-block">
-              <span class="eyebrow">01</span>
               <h3>RSVP</h3>
               <p>Laat uiterlijk <strong>1 april 2027</strong> weten of jullie erbij zijn via het formulier hieronder. Vermeld daarbij het aantal personen en of jullie als dag- of avondgast komen.</p>
             </div>
             <div class="info-block">
-              <span class="eyebrow">02</span>
               <h3>Dieetwensen</h3>
               <p>Vegetarisch, veganistisch, glutenvrij of een allergie? Geef het vooraf door zodat de keuken van Buitenplaats Sparrendaal iedereen iets bijzonders serveert.</p>
             </div>
             <div class="info-block">
-              <span class="eyebrow">03</span>
               <h3>Speeches</h3>
               <p>Mooie woorden tijdens het diner of de borrel zijn heel welkom. Stem de planning altijd vooraf af met onze ceremoniemeesters via het formulier.</p>
             </div>
             <div class="info-block">
-              <span class="eyebrow">04</span>
               <h3>Stukjes avond</h3>
               <p>Een muzikaal moment, korte anekdote of verrassing tijdens de feestavond? Laat het vooraf weten zodat het soepel in de avondplanning past.</p>
             </div>
             <div class="info-block">
-              <span class="eyebrow">05</span>
               <h3>Cadeautjes</h3>
               <p>Jullie aanwezigheid is ons grootste cadeau. Wie toch een bijdrage wil doen, verrast ons het meest met een envelopje voor onze huwelijksreis.</p>
             </div>
             <div class="info-block">
-              <span class="eyebrow">06</span>
               <h3>Taxibus + Hotel</h3>
               <p>In de omgeving van Driebergen en Zeist reserveren we hotelkamers. Na het feest vertrekt om <strong>00:30 uur</strong> een taxibus; reserveer een plekje via het formulier.</p>
             </div>
@@ -984,8 +979,7 @@
         <div class="container">
           <div class="form-luxe">
             <div>
-              <span class="eyebrow">Contactformulier &amp; RSVP</span>
-              <h2 class="display" style="font-size:clamp(2rem,3.5vw,3rem); color:var(--ivory); margin-bottom:1rem;">Geef alles door per <span class="gold">bericht</span></h2>
+              <h2 class="display" style="font-size:clamp(2rem,3.5vw,3rem); color:var(--ivory); margin-bottom:1rem;">Geef alles door per bericht</h2>
               <p style="color:rgba(234,231,222,0.78); margin:0 0 1.5rem;">Zowel RSVP, dieetwensen en taxibusplek als aanmeldingen voor speeches, stukjes avond of vragen komen direct op één plek binnen.</p>
               <span class="eyebrow" style="margin-bottom:0.6rem;">Ik kom als</span>
               <div class="guest-switch" role="tablist" aria-label="Type gast RSVP">
@@ -1072,9 +1066,8 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <span class="eyebrow">Huwelijk</span>
           <p class="display" style="font-size:1.5rem; color:var(--ivory); margin:0 0 0.5rem;">Jesse &amp; Mariska</p>
-          <p style="margin:0; font-size:0.9rem;">Vrijdag 25 juni 2027<br />Buitenplaats Sparrendaal · Hoofdstraat 89, Driebergen-Rijsenburg</p>
+          <p style="margin:0; font-size:0.9rem;">Vrijdag 25 juni 2027<br />Buitenplaats Sparrendaal, Hoofdstraat 89, Driebergen-Rijsenburg</p>
         </div>
         <div>
           <h4>Pagina’s</h4>

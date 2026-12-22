@@ -118,10 +118,12 @@
       font-family: var(--serif);
       font-weight: 400;
       margin: 0;
-      line-height: 1.06;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
     }
+    p { text-wrap: pretty; }
     h2.chapter-title { font-size: clamp(2.5rem, 4.8vw, 4rem); }
-    h2.chapter-title em { font-style: italic; color: var(--gold); }
 
     .btn-ivory {
       display: inline-flex;
@@ -251,47 +253,67 @@
       .story-photos .velvet-slot:last-child { aspect-ratio: 4/3; }
     }
 
-    /* Glowing swatch ribbon */
+    /* Seamless edge-to-edge 7-column architectural colour ribbon */
     .swatch-ribbon {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 0.75rem;
-      margin: 2.5rem 0;
+      gap: 0;
+      margin: 2.5rem 0 2.75rem;
+      border: 1px solid var(--line-gold);
+      background: var(--surface);
     }
     @media (max-width: 1020px) { .swatch-ribbon { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     @media (max-width: 540px) { .swatch-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .ribbon-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 0.55rem;
+      background: transparent;
+      border-right: 1px solid rgba(246, 239, 228, 0.14);
+      border-bottom: 1px solid rgba(246, 239, 228, 0.14);
+      padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1);
     }
-    .ribbon-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .ribbon-card:last-child { border-right: 0; }
+    .ribbon-card:hover { background: rgba(246, 239, 228, 0.05); }
     .ribbon-chip {
-      height: 112px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      height: 158px;
+      width: 100%;
+    }
+    @media (max-width: 540px) { .ribbon-chip { height: 112px; } }
+    .ribbon-meta {
+      padding: 0.9rem 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      flex: 1;
     }
     .ribbon-name {
       font-family: var(--serif);
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       line-height: 1.1;
       color: var(--ink);
     }
-    .ribbon-hex { font-size: 0.72rem; color: var(--muted); display: block; margin: 0.15rem 0 0.35rem; }
+    .ribbon-hex {
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      display: block;
+      margin: 0.1rem 0 0.55rem;
+    }
     .ribbon-copy {
       width: 100%;
+      margin-top: auto;
       border: 1px solid var(--line-gold);
       background: transparent;
       color: var(--gold);
-      font-size: 0.7rem;
-      padding: 0.32rem 0.5rem;
+      font-size: 0.72rem;
+      padding: 0.38rem 0.5rem;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms ease;
     }
+    .ribbon-copy:active { transform: scale(0.97); }
     .ribbon-copy:hover, .ribbon-copy.is-copied {
       background: var(--gold);
       color: #2D161A;
@@ -328,8 +350,9 @@
       padding: 0.55rem 1.35rem;
       font-size: 0.84rem;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms ease;
     }
+    .guest-pills button:active { transform: scale(0.98); }
     .guest-pills button.is-active {
       background: var(--ink);
       color: var(--surface);
@@ -354,6 +377,7 @@
     .sched-time {
       font-family: var(--serif);
       font-size: 2rem;
+      font-variant-numeric: tabular-nums;
       color: var(--gold);
       line-height: 1;
     }
@@ -428,11 +452,17 @@
     .fc-field input, .fc-field select, .fc-field textarea {
       width: 100%;
       padding: 0.72rem 0.85rem;
-      background: rgba(87, 43, 50, 0.55);
-      border: 1px solid var(--line);
+      background: #462026;
+      border: 1px solid rgba(246, 239, 228, 0.2);
       color: var(--ink);
       font-size: 0.92rem;
       border-radius: 4px;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+    .fc-field input:focus, .fc-field select:focus, .fc-field textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #3B1A20;
     }
     .fc-field select option { background: var(--surface); color: var(--ink); }
     .fc-field input::placeholder, .fc-field textarea::placeholder { color: rgba(227, 203, 197, 0.55); }
@@ -502,8 +532,8 @@
     <div class="hero-invite">
       <div class="invite-frame">
         <img class="invite-logo" src="./assets/jm-lace-heart.png" alt="Kanten hart monogram JM" />
-        <h1>Jesse <em>&amp;</em> Mariska</h1>
-        <div class="invite-date">vrijdag 25 juni 2027 · Buitenplaats Sparrendaal</div>
+        <h1>Jesse &amp; Mariska</h1>
+        <div class="invite-date">Vrijdag 25 juni 2027, Buitenplaats Sparrendaal</div>
         <p class="invite-lead">Op vrijdag 25 juni 2027 vieren we de liefde op Buitenplaats Sparrendaal. Op deze pagina vind je alles wat je nodig hebt voor een warme, onvergetelijke dag samen.</p>
         <div class="invite-ctas">
           <a href="#praktisch" class="btn-ivory">Bevestig RSVP</a>
@@ -515,8 +545,7 @@
     <!-- VERHAAL -->
     <section class="chapter is-plum" id="verhaal">
       <div class="container">
-        <span class="kicker">Hoofdstuk 01 · Welkom</span>
-        <h2 class="chapter-title">Ons verhaal &amp; <em>deze plek</em></h2>
+        <h2 class="chapter-title">Ons verhaal &amp; deze plek</h2>
         <div class="story-grid">
           <div class="story-copy">
             <p>Wat ooit begon met een eerste ontmoeting werd een leven vol samen lachen, lange avonden met familie en vrienden, en het bouwen aan ons eigen thuis. Al snel wisten we: als we trouwen, doen we dat op een plek die meteen warm en eigen voelt.</p>
@@ -542,8 +571,7 @@
     <!-- DRESSCODE -->
     <section class="chapter" id="dresscode">
       <div class="container">
-        <span class="kicker">Hoofdstuk 02 · Dresscode</span>
-        <h2 class="chapter-title">Sunset <em>Romance</em></h2>
+        <h2 class="chapter-title">Sunset Romance</h2>
         <p style="color:var(--muted); max-width:58ch; margin:0.9rem 0 0;">Op een diepe bordeaux achtergrond lichten de zeven warme kleuren extra rijk op. Klik op een kleurcode om deze direct te kopiëren voor je outfit-zoektocht.</p>
 
         <div class="swatch-ribbon" id="swatchGrid3"></div>
@@ -568,8 +596,7 @@
     <!-- PLATTEGROND -->
     <section class="chapter is-plum" id="sparrendaal">
       <div class="container">
-        <span class="kicker">Hoofdstuk 03 · Locatie &amp; Parkeren</span>
-        <h2 class="chapter-title">Buitenplaats <em>Sparrendaal</em></h2>
+        <h2 class="chapter-title">Buitenplaats Sparrendaal</h2>
         <p style="color:var(--muted); max-width:58ch; margin:0.9rem 0 2rem;">Klik een zone aan voor aankomst- en loopinfo vanaf Parkeerplaats Bosstraat, of schakel naar de originele kaart van Sparrendaal.</p>
         <div id="mapContainer3"></div>
       </div>
@@ -580,8 +607,7 @@
       <div class="container">
         <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1.5rem;">
           <div>
-            <span class="kicker">Hoofdstuk 04 · Vrijdag 25 juni 2027</span>
-            <h2 class="chapter-title">Dag<em>planning</em></h2>
+            <h2 class="chapter-title">Dagplanning</h2>
           </div>
           <div style="display:grid; gap:0.5rem; justify-items:end;">
             <div class="guest-pills" role="tablist" aria-label="Type gast">
@@ -599,8 +625,7 @@
     <!-- PRAKTISCH & RSVP -->
     <section class="chapter is-plum" id="praktisch">
       <div class="container">
-        <span class="kicker">Hoofdstuk 05 · Praktisch &amp; Reactie</span>
-        <h2 class="chapter-title">Belangrijke info &amp; <em>RSVP</em></h2>
+        <h2 class="chapter-title">Belangrijke informatie &amp; RSVP</h2>
 
         <div class="rsvp-split">
           <div class="accordion" id="infoAccordion">
@@ -766,9 +791,11 @@
       document.getElementById('swatchGrid3').innerHTML = SWATCHES.map(function (s) {
         return '<div class="ribbon-card">'
           + '<div class="ribbon-chip" style="background:' + s.hex + ';"></div>'
-          + '<span class="ribbon-name">' + s.name + '</span>'
-          + '<span class="ribbon-hex">' + s.hex + '</span>'
-          + '<button type="button" class="ribbon-copy" onclick="window.copyHex(\'' + s.hex + '\', this)"><span data-copy-label>Kopieer</span></button>'
+          + '<div class="ribbon-meta">'
+          + '  <span class="ribbon-name">' + s.name + '</span>'
+          + '  <span class="ribbon-hex">' + s.hex + '</span>'
+          + '  <button type="button" class="ribbon-copy" onclick="window.copyHex(\'' + s.hex + '\', this)"><span data-copy-label>Kopieer</span></button>'
+          + '</div>'
           + '</div>';
       }).join('');
 

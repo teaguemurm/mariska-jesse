@@ -194,9 +194,12 @@
     .serif-display {
       font-family: var(--serif);
       font-weight: 400;
-      line-height: 1.03;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
       margin: 0;
     }
+    p { text-wrap: pretty; }
     .mono-note {
       font-family: var(--mono);
       font-size: 0.86rem;
@@ -219,9 +222,10 @@
       border: 1px solid var(--accent);
       background: var(--accent);
       color: #F9F6F4;
-      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms ease;
     }
     .pill-btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .pill-btn:active { transform: scale(0.98); }
     .pill-btn.is-ghost {
       background: transparent;
       color: var(--ink);
@@ -524,6 +528,7 @@
     .swatch-hex {
       font-family: var(--mono);
       font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
       color: var(--muted);
       display: block;
       margin-top: 0.2rem;
@@ -537,9 +542,10 @@
       font-family: var(--mono);
       font-size: 0.72rem;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms ease;
       white-space: nowrap;
     }
+    .copy-btn:active { transform: scale(0.97); }
     .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
     .copy-btn.is-copied {
       background: var(--accent);
@@ -604,8 +610,9 @@
       font-family: var(--mono);
       font-size: 0.85rem;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms ease;
     }
+    .guest-toggle button:active { transform: scale(0.98); }
     .guest-toggle button.is-active {
       background: var(--accent);
       color: #F9F6F4;
@@ -634,6 +641,7 @@
     .timeline-time {
       font-family: var(--serif);
       font-size: 1.9rem;
+      font-variant-numeric: tabular-nums;
       color: var(--accent);
       line-height: 1;
     }
@@ -728,11 +736,19 @@
     .form-field textarea {
       width: 100%;
       padding: 0.72rem 0.9rem;
-      border: 1px solid rgba(26, 23, 24, 0.22);
-      background: var(--bg);
+      border: 1px solid rgba(26, 23, 24, 0.2);
+      background: #F1ECE6;
       color: var(--ink);
       font-size: 0.94rem;
       border-radius: 0;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #F9F6F4;
     }
     .form-field textarea { min-height: 98px; resize: vertical; }
     .check-row {
@@ -842,7 +858,7 @@
         <span class="brand-crest">
           <img src="./assets/jm-lace-heart.png" alt="Jesse en Mariska monogram" />
         </span>
-        <span class="brand-wordmark">Jesse <em>&amp;</em> Mariska</span>
+        <span class="brand-wordmark">Jesse &amp; Mariska</span>
       </button>
 
       <nav aria-label="Hoofdmenu">
@@ -875,8 +891,8 @@
       <div class="hero-split">
         <div class="hero-left">
           <img class="hero-logo" src="./assets/jm-lace-heart.png" alt="Kanten hart monogram JM" />
-          <span class="hero-date">25 juni 2027 · Driebergen-Rijsenburg</span>
-          <h1 class="serif-display">Wij gaan <em>trouwen</em></h1>
+          <span class="hero-date">Vrijdag 25 juni 2027, Driebergen-Rijsenburg</span>
+          <h1 class="serif-display">Wij gaan trouwen</h1>
           <p class="hero-sub">Op vrijdag 25 juni vieren we de liefde bij Buitenplaats Sparrendaal. Op deze website vind je alles voor een ontspannen en onvergetelijke dag samen.</p>
           <div class="hero-ctas">
             <button type="button" class="pill-btn is-light-outline" data-nav="info" data-scroll-rsvp="1">direct rsvp’en</button>
@@ -904,8 +920,7 @@
       <div class="section-pad">
         <div class="container">
           <div class="story-heading-wrap">
-            <span class="mono-note">welkom op onze trouwwebsite</span>
-            <h2 class="serif-display">Ons verhaal, een <em>zomeravond</em> in Driebergen</h2>
+            <h2 class="serif-display">Ons verhaal, een zomeravond in Driebergen</h2>
           </div>
 
           <div class="collage">
@@ -980,8 +995,7 @@
       <div class="container">
         <div class="page-intro">
           <div>
-            <span class="mono-note">pagina 2 · kleurenpalet &amp; stijl</span>
-            <h1 class="serif-display">Sunset <em>Romance</em></h1>
+            <h1 class="serif-display">Sunset Romance</h1>
           </div>
           <p>Denk aan de zachte warmte van een lange juni-avond: zwierige stoffen, rijke aardetinten, wijnrood, saliegroen en subtiele accenten in dusty blue. Klik op een kleur om de hexcode te kopiëren.</p>
         </div>
@@ -1046,8 +1060,7 @@
       <div class="container">
         <div class="page-intro">
           <div>
-            <span class="mono-note">pagina 3 · locatie &amp; route</span>
-            <h1 class="serif-display">Buitenplaats <em>Sparrendaal</em></h1>
+            <h1 class="serif-display">Buitenplaats Sparrendaal</h1>
           </div>
           <p>Alles speelt zich af op één landgoed in Driebergen-Rijsenburg. Klik op een plek op de kaart voor de looproute, of schakel naar de originele plattegrond van Sparrendaal.</p>
         </div>
@@ -1063,8 +1076,7 @@
       <div class="container">
         <div class="page-intro">
           <div>
-            <span class="mono-note">pagina 4 · vrijdag 25 juni 2027</span>
-            <h1 class="serif-display">Dag<em>planning</em></h1>
+            <h1 class="serif-display">Dagplanning</h1>
           </div>
           <p>Kies hieronder of je als daggast of avondgast bent uitgenodigd, dan zie je direct de momenten die voor jou gelden. Let op: alle tijden zijn <em>voorlopige tijden</em>.</p>
         </div>
@@ -1093,8 +1105,7 @@
       <div class="container">
         <div class="page-intro">
           <div>
-            <span class="mono-note">pagina 5 · praktisch &amp; contact</span>
-            <h1 class="serif-display">Belangrijke <em>info</em></h1>
+            <h1 class="serif-display">Belangrijke informatie</h1>
           </div>
           <p>Alle praktische zaken op een rij — van RSVP en dieetwensen tot speeches, cadeautips, hotel en taxibus. Alles stuur je eenvoudig door via het formulier hieronder.</p>
         </div>
@@ -1102,32 +1113,26 @@
         <div class="section-pad">
           <div class="info-grid">
             <div class="info-cell">
-              <span class="mono-note">01 · laat ons weten of je erbij bent</span>
               <h3>RSVP</h3>
               <p>Wil je uiterlijk <strong>1 april 2027</strong> doorgeven of je erbij bent, met hoeveel personen en of je gebruikmaakt van de taxibus? Dat helpt ons enorm bij de laatste voorbereidingen.</p>
             </div>
             <div class="info-cell">
-              <span class="mono-note">02 · allergies &amp; voorkeuren</span>
               <h3>Dieetwensen</h3>
               <p>Eet je vegetarisch, veganistisch, glutenvrij of heb je een allergie? Geef het direct door in het formulier hieronder, dan zorgt de keuken van Sparrendaal voor een heerlijk alternatief.</p>
             </div>
             <div class="info-cell">
-              <span class="mono-note">03 · persoonlijke woorden</span>
               <h3>Speeches</h3>
               <p>Zou je tijdens het diner of de borrel iets willen zeggen? Leuk! Stem dit altijd vooraf af met onze ceremoniemeesters zodat alles ontspannen in het draaiboek past.</p>
             </div>
             <div class="info-cell">
-              <span class="mono-note">04 · verrassing of anekdote</span>
               <h3>Stukjes avond</h3>
               <p>Plannen voor een kort stukje, liedje of grappige anekdote tijdens de feestavond? Laat het vooraf weten via het contactformulier — dan koppelen we jullie direct aan de ceremoniemeesters.</p>
             </div>
             <div class="info-cell">
-              <span class="mono-note">05 · jullie aanwezigheid is het mooist</span>
               <h3>Cadeautjes</h3>
               <p>Dat jullie deze dag met ons vieren vinden we het allerbelangrijkste. Mocht je toch iets willen geven, dan worden we heel blij van een envelopje als bijdrage aan onze huwelijksreis.</p>
             </div>
             <div class="info-cell">
-              <span class="mono-note">06 · veilig en zorgeloos terug</span>
               <h3>Taxibus + Hotel</h3>
               <p>We reserveren een aantal kamers bij een hotel in de buurt van Driebergen/Zeist en organiseren een <strong>taxibus om 00:30 uur</strong> na het feest. Vink in het formulier aan als je een plekje wilt reserveren.</p>
             </div>
@@ -1135,8 +1140,7 @@
 
           <div class="form-wrap" id="rsvpSection1">
             <div>
-              <span class="mono-note">rsvp &amp; contactformulier</span>
-              <h2 class="serif-display">Stuur alles in <em>één keer</em> door</h2>
+              <h2 class="serif-display">Stuur alles in één keer door</h2>
               <p style="color:var(--muted); margin:0 0 1.25rem;">Met dit formulier geef je zowel je RSVP, dieetwensen en taxibusplek door als eventuele ideeën voor speeches, stukjes avond of vragen aan de ceremoniemeesters.</p>
               <div style="margin-bottom:1.25rem;">
                 <span class="mono-note" style="display:block; margin-bottom:0.5rem;">Ik ben uitgenodigd als:</span>
